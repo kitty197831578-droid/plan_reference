@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>妈妈退休养生计划 - 总览参照表</title>
+<style>
+  @page { size: A4 portrait; margin: 0; }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "STKaiti", serif;
+    color: #3D2C1B;
+    background: #f5f0eb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    background: #fff;
+    padding: 14mm 16mm 14mm;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    margin-bottom: 30px;
+    overflow: hidden;
+  }
+
+  .page::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #E8917A, #D4A853, #8CB89A);
+  }
+
+  /* ---- Header ---- */
+  .header {
+    text-align: center;
+    margin-bottom: 5mm;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+  .header h1 span { color: #E8917A; }
+  .header .sub {
+    font-size: 13px;
+    color: #8A7A6B;
+    margin-top: 2mm;
+  }
+  .header .divider {
+    width: 40%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #E8917A, transparent);
+    margin: 3mm auto 0;
+  }
+
+  /* ---- Goal ---- */
+  .goal {
+    text-align: center;
+    padding: 3mm 4mm;
+    margin: 4mm 0 5mm;
+    background: #FDF0EB;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #E8917A;
+    letter-spacing: 1px;
+    line-height: 1.6;
+  }
+
+  /* ---- Two-column layout ---- */
+  .grid2 {
+    display: flex;
+    gap: 5mm;
+  }
+
+  .col { flex: 1; }
+
+  /* ---- Section titles ---- */
+  .sec-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 3mm;
+    padding-bottom: 1.5mm;
+    border-bottom: 2px solid #F0E6DE;
+  }
+
+  .sec-title .freq-hint {
+    font-size: 11px;
+    font-weight: 400;
+    color: #8A7A6B;
+    margin-left: 4px;
+  }
+
+  /* ---- Must-do section ---- */
+  .mustdo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2mm 4mm;
+  }
+
+  .mustdo-item {
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+    font-size: 13px;
+    padding: 2mm;
+    border-radius: 4px;
+    background: #FAFAF8;
+  }
+
+  .mustdo-item .icon { font-size: 16px; width: 22px; text-align: center; flex-shrink: 0; }
+  .mustdo-item .label { flex: 1; line-height: 1.3; }
+
+  /* ---- Optional tasks ---- */
+  .opt-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .opt-table td {
+    padding: 2.5mm 2mm;
+    border-bottom: 1px solid #F0E6DE;
+    vertical-align: top;
+  }
+  .opt-table td:first-child { width: 28px; text-align: center; }
+  .opt-table td:nth-child(2) { width: auto; }
+  .opt-table td:nth-child(3) { width: 50px; text-align: center; color: #8A7A6B; font-size: 11px; }
+
+  .opt-table tr:last-child td { border-bottom: none; }
+
+  .tag-badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 99px;
+    margin-right: 2px;
+    background: #F0E6DE;
+    color: #8A7A6B;
+  }
+  .tag-badge.sport { background: #EDF6F0; color: #8CB89A; }
+  .tag-badge.brain { background: #EDF2F8; color: #7B9DBF; }
+  .tag-badge.hobby { background: #FBF3E6; color: #D4A853; }
+  .tag-badge.social { background: #FDF0EB; color: #E8917A; }
+  .tag-badge.monitor { background: #F5F0EA; color: #B8A89A; }
+
+  /* ---- Reminders ---- */
+  .remind-grid {
+    display: flex;
+    gap: 3mm;
+    flex-wrap: wrap;
+  }
+  .remind-card {
+    flex: 1;
+    min-width: 70px;
+    padding: 2.5mm 3mm;
+    border-radius: 6px;
+    text-align: center;
+    font-size: 12px;
+    background: #EDF2F8;
+    border: 1px solid #D4E0EC;
+  }
+  .remind-card .big { font-size: 18px; display: block; margin-bottom: 1mm; }
+  .remind-card .freq { font-size: 11px; color: #7B9DBF; margin-top: 1mm; }
+
+  /* ---- Blessing ---- */
+  .blessing-box {
+    margin-top: 5mm;
+    text-align: center;
+    padding: 3mm;
+    border-top: 1px solid #F0E6DE;
+  }
+  .blessing-box .main {
+    font-size: 15px;
+    color: #E8917A;
+    font-family: "STKaiti", "KaiTi", serif;
+  }
+  .blessing-box .sub {
+    font-size: 12px;
+    color: #B8A89A;
+    margin-top: 1mm;
+  }
+
+  /* ---- Print ---- */
+  @media print {
+    body { background: #fff; padding: 0; }
+    .page { box-shadow: none; margin: 0; page-break-after: always; }
+  }
+
+  @media screen and (max-width: 700px) {
+    .page { width: 100%; padding: 8mm; }
+    .grid2 { flex-direction: column; }
+    .mustdo-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <!-- Header -->
+  <div class="header">
+    <h1>🌸 <span>妈妈</span>退休养生计划 · 总览</h1>
+    <div class="sub">适用对象：59-60岁 · 女性 · 即将退休 · 制定日期：2026年6月</div>
+    <div class="divider"></div>
+  </div>
+
+  <!-- Goal -->
+  <div class="goal">
+    🎯 总目标：身体稳得住，脑子跟得上，日子过得有滋味<br>
+    想动就动，想静就静 —— 不是靠自律硬撑，而是把重要的事变成顺手就做了的习惯
+  </div>
+
+  <!-- Two columns -->
+  <div class="grid2">
+
+    <!-- Left column -->
+    <div class="col">
+
+      <!-- 每日必做 -->
+      <div class="sec-title">📋 每日必做 <span class="freq-hint">每天 · 雷打不动</span></div>
+      <div class="mustdo-grid">
+        <div class="mustdo-item"><span class="icon">💊</span><span class="label">替米沙坦（早晨空腹）</span></div>
+        <div class="mustdo-item"><span class="icon">🥣</span><span class="label">早餐（蛋+奶咖啡+粗粮）</span></div>
+        <div class="mustdo-item"><span class="icon">🛒</span><span class="label">买菜 + 散步晒太阳</span></div>
+        <div class="mustdo-item"><span class="icon">🍲</span><span class="label">午餐</span></div>
+        <div class="mustdo-item"><span class="icon">🧹</span><span class="label">清洁 + 洗碗 + 洗衣服</span></div>
+        <div class="mustdo-item"><span class="icon">🍜</span><span class="label">晚餐</span></div>
+        <div class="mustdo-item"><span class="icon">🚶</span><span class="label">日常走动 7000-8000步</span></div>
+        <div class="mustdo-item"><span class="icon">💊</span><span class="label">阿托伐他汀（睡前30分）</span></div>
+      </div>
+
+      <!-- 监测提醒 -->
+      <div class="sec-title" style="margin-top:4mm;">⏰ 定期监测 <span class="freq-hint">到时间了别忘了</span></div>
+      <div class="remind-grid">
+        <div class="remind-card">
+          <span class="big">🩺</span>
+          测血压
+          <div class="freq">每周1-2次</div>
+        </div>
+        <div class="remind-card">
+          <span class="big">💉</span>
+          测血糖
+          <div class="freq">每月1次·空腹</div>
+        </div>
+        <div class="remind-card">
+          <span class="big">🦴</span>
+          骨密度检测
+          <div class="freq">每半年1次</div>
+        </div>
+        <div class="remind-card">
+          <span class="big">🏥</span>
+          全面体检
+          <div class="freq">每年1次</div>
+        </div>
+        <div class="remind-card">
+          <span class="big">🦷</span>
+          洗牙+查补牙
+          <div class="freq">每年1次</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right column -->
+    <div class="col">
+
+      <!-- 选做清单 -->
+      <div class="sec-title">🎯 可选任务 <span class="freq-hint">每天挑几件做就行</span></div>
+      <table class="opt-table">
+        <tr>
+          <td>🤸</td>
+          <td>大壮古法身韵操 <span class="tag-badge sport">运动</span></td>
+          <td>每天1h</td>
+        </tr>
+        <tr>
+          <td>🧘</td>
+          <td>八段锦跟练 <span class="tag-badge sport">运动</span></td>
+          <td>每周2次</td>
+        </tr>
+        <tr>
+          <td>💪</td>
+          <td>力量训练（弹力带/靠墙静蹲）<span class="tag-badge sport">运动</span></td>
+          <td>每周1-2次</td>
+        </tr>
+        <tr>
+          <td>🌳</td>
+          <td>公园走走 <span class="tag-badge sport">运动</span></td>
+          <td>随缘</td>
+        </tr>
+        <tr>
+          <td>📖</td>
+          <td>阅读（人物/心理学/小说）<span class="tag-badge brain">大脑</span></td>
+          <td>每天30分</td>
+        </tr>
+        <tr>
+          <td>🗣️</td>
+          <td>学粤语（App跟学）<span class="tag-badge brain">大脑</span></td>
+          <td>每天15分</td>
+        </tr>
+        <tr>
+          <td>🎸</td>
+          <td>学尤克里里 <span class="tag-badge brain">大脑</span></td>
+          <td>退休后启动</td>
+        </tr>
+        <tr>
+          <td>🌷</td>
+          <td>养花弄草（绿植/插花）<span class="tag-badge hobby">爱好</span></td>
+          <td>日常</td>
+        </tr>
+        <tr>
+          <td>🖊️</td>
+          <td>写毛笔字 <span class="tag-badge hobby">爱好</span></td>
+          <td>每月</td>
+        </tr>
+        <tr>
+          <td>🎵</td>
+          <td>听音乐 <span class="tag-badge hobby">爱好</span></td>
+          <td>每天</td>
+        </tr>
+        <tr>
+          <td>🎤</td>
+          <td>K歌 <span class="tag-badge hobby">爱好</span></td>
+          <td>随兴趣</td>
+        </tr>
+        <tr>
+          <td>👩‍🍳</td>
+          <td>研究新菜谱 <span class="tag-badge hobby">爱好</span></td>
+          <td>随兴趣</td>
+        </tr>
+        <tr>
+          <td>☕</td>
+          <td>约姐妹喝茶 <span class="tag-badge social">社交</span></td>
+          <td>每周</td>
+        </tr>
+        <tr>
+          <td>👩‍👧</td>
+          <td>和女儿吃饭 <span class="tag-badge social">社交</span></td>
+          <td>每月2-3次</td>
+        </tr>
+        <tr>
+          <td>🏛️</td>
+          <td>游上海景点 <span class="tag-badge social">社交</span></td>
+          <td>2周1次</td>
+        </tr>
+        <tr>
+          <td>✈️</td>
+          <td>游祖国大好河山 <span class="tag-badge social">社交</span></td>
+          <td>2月1次</td>
+        </tr>
+        <tr>
+          <td>🩺</td>
+          <td>测血压 <span class="tag-badge monitor">监测</span></td>
+          <td>每周</td>
+        </tr>
+        <tr>
+          <td>💉</td>
+          <td>测血糖（空腹） <span class="tag-badge monitor">监测</span></td>
+          <td>每月1次</td>
+        </tr>
+      </table>
+
+    </div>
+  </div>
+
+  <!-- Blessing -->
+  <div class="blessing-box">
+    <div class="main">退休不是停下来，而是换一种节奏好好活</div>
+    <div class="sub">祝妈妈退休快乐，健康平安 💕</div>
+  </div>
+</div>
+
+</body>
+</html>
